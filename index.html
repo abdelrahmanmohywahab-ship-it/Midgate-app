@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midgate CRM</title>
+<meta name="theme-color" content="#422F21">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Midgate CRM">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<script>window.__STANDALONE=true;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#422F21;--royal:#6B4A36;--sky:#E2D3C4;--pale:#EFE6DC;--paper:#F8F4EF;--muted:#6F5848;--line:#DCCDBE;--ink:#2E2018;--ok:#4C7A4F;--warn:#B7791F;--bad:#A8432F;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.5;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.top .in{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand svg{width:34px;height:31px;color:var(--sky)}
+.brand small{font-weight:600;color:var(--sky);font-size:12px;display:block;line-height:1}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav button{background:none;border:0;color:var(--sky);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+nav button.on{background:var(--royal);color:#fff}
+.tools{display:flex;gap:8px;align-items:center}
+.btn{background:var(--royal);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:700}
+.btn:hover{background:var(--navy)}
+.btn.alt{background:var(--pale);color:var(--navy)}
+.btn.alt:hover{background:var(--sky)}
+.btn.danger{background:var(--bad)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.top .btn.alt{background:transparent;border:1px solid var(--royal);color:var(--sky)}
+.banner{background:var(--pale);border-bottom:1px solid var(--line);padding:8px 20px;font-size:13px;color:var(--muted);text-align:center}
+.banner b{color:var(--navy)}
+main{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
+h2{font-size:22px;color:var(--navy);margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.row .grow{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .n{font-size:30px;font-weight:800;color:var(--navy);line-height:1.1}
+.kpi .l{color:var(--muted);font-size:13px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h3{font-size:16px;color:var(--navy);margin-bottom:10px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.bar .lab{width:110px;color:var(--muted);font-weight:600;flex-shrink:0}
+.bar .tr{flex:1;background:var(--pale);border-radius:6px;height:16px;overflow:hidden}
+.bar .fi{height:100%;background:var(--royal);border-radius:6px}
+.bar .v{width:28px;text-align:end;font-weight:700;color:var(--navy)}
+.fu{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--pale);cursor:pointer}
+.fu:last-child{border:0}
+.fu small{color:var(--muted);display:block}
+.fu .tag{align-self:flex-start}
+.tag{display:inline-block;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:700;background:var(--pale);color:var(--navy);white-space:nowrap}
+.tag.bad{background:#F3DAD3;color:var(--bad)}
+.tag.ok{background:#DCEBDC;color:var(--ok)}
+.tag.warn{background:#F6E7C8;color:var(--warn)}
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}
+.col{background:var(--pale);border-radius:12px;min-width:236px;width:236px;padding:10px;flex-shrink:0}
+.col.over{outline:2px dashed var(--royal)}
+.col h4{display:flex;justify-content:space-between;font-size:14px;color:var(--navy);margin-bottom:8px}
+.col h4 span{background:var(--white);border-radius:12px;padding:0 9px;font-size:12px;line-height:20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:grab;font-size:13px}
+.card:active{cursor:grabbing}
+.card b{font-size:14px;color:var(--navy);display:block}
+.card .m{color:var(--muted)}
+.card .f{display:flex;justify-content:space-between;margin-top:6px;gap:6px;align-items:center}
+table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th{background:var(--pale);color:var(--navy);text-align:start;padding:10px 12px;font-size:13px;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--pale);vertical-align:middle}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--paper)}
+.wrap{overflow-x:auto}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--white);width:100%}
+.row input,.row select{width:auto;min-width:140px}
+.row input.search{flex:1;min-width:200px}
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(46,32,24,.35);color:var(--ink)}
+dialog::backdrop{background:rgba(46,32,24,.5)}
+.dh{background:var(--navy);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px}
+.dh button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.db{padding:18px 20px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:3px}
+.fg .full{grid-column:1/-1}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.acts .sp{flex:1}
+.notes{margin-top:14px;border-top:1px solid var(--pale);padding-top:12px}
+.note{background:var(--paper);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:13px}
+.note small{color:var(--muted);display:block}
+.match{display:flex;justify-content:space-between;gap:8px;background:var(--paper);border-radius:8px;padding:7px 10px;margin-top:6px;font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:28px;font-size:14px}
+.toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+[dir=rtl] .toast{transform:translateX(50%)}
+@media(max-width:640px){.fg{grid-template-columns:1fr}.top .in{padding:8px 12px}main{padding:16px 12px 60px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <div class="brand"><svg viewBox="111 187.5 372.5 342" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M 113.5 272.9 L 113.2 273.5 L 113.0 274.6 L 113.0 279.2 L 112.9 279.3 L 113.0 280.2 L 113.0 285.0 L 112.9 285.1 L 112.9 288.7 L 113.0 288.8 L 113.0 303.0 L 112.9 303.1 L 113.0 304.6 L 113.0 310.2 L 112.9 310.3 L 112.9 312.8 L 113.0 312.9 L 113.0 322.1 L 112.9 322.2 L 112.9 325.7 L 113.0 325.8 L 113.0 335.0 L 112.9 335.1 L 113.0 337.0 L 113.0 356.0 L 112.9 356.1 L 113.0 358.3 L 113.0 373.4 L 112.9 373.5 L 112.9 376.8 L 113.0 376.9 L 113.0 380.0 L 112.9 380.1 L 113.0 382.1 L 113.0 400.3 L 112.9 400.4 L 113.0 401.4 L 113.0 424.3 L 112.9 424.4 L 113.0 426.1 L 113.0 446.5 L 112.9 446.6 L 113.0 488.3 L 112.9 488.4 L 112.9 490.9 L 113.0 491 L 113.0 524.1 L 113.3 525.0 L 114.2 525.9 L 115.9 526.4 L 130.0 526.4 L 130.1 526.3 L 158.0 526.4 L 159.9 526.1 L 160.7 525.6 L 161.3 524.8 L 161.6 523.5 L 161.6 383.4 L 162.0 382.5 L 162.4 382.5 L 163.0 383.1 L 164.3 385.5 L 171.0 398.8 L 172.8 402.1 L 174.7 406.0 L 178.8 413.7 L 181.3 418.7 L 183.6 423.1 L 184.9 425.8 L 187.5 430.5 L 189.0 433.5 L 189.6 434.4 L 191.7 438.9 L 194.5 444.0 L 195.1 445.4 L 195.6 446.3 L 199.0 453.1 L 200.3 455.2 L 200.9 456.6 L 204.8 464.0 L 212.9 479.8 L 213.7 481.1 L 214.8 483.7 L 216.2 486.0 L 218.9 491.4 L 222.4 498.1 L 224.8 503.0 L 225.8 504.5 L 227.7 508.6 L 228.5 509.8 L 230.5 513.9 L 231.4 515.3 L 232.3 515.9 L 233.6 516.2 L 273.5 516.1 L 274.7 515.6 L 275.5 514.9 L 279.2 507.8 L 280.1 505.7 L 282.5 501.1 L 284.4 497.1 L 290.1 485.6 L 291.6 483.0 L 291.9 482.1 L 295.9 474.2 L 297.4 471.0 L 299.7 466.6 L 300.3 465.1 L 306.1 453.5 L 307.2 451.6 L 307.5 450.7 L 318.7 428.5 L 320.3 425.0 L 324.5 416.9 L 325.1 415.4 L 335.5 394.7 L 335.9 393.7 L 339.3 387.0 L 340.3 386.0 L 340.7 386.3 L 340.9 386.8 L 340.8 461.8 L 340.9 463.9 L 341.1 464.4 L 341.7 464.9 L 347.1 464.9 L 347.2 465.0 L 353.1 465.0 L 353.2 464.9 L 386.5 465.0 L 388.3 464.9 L 389.0 464.4 L 389.2 463.6 L 389.1 462.9 L 389.1 425.2 L 389.2 425.1 L 389.1 281.3 L 389.2 281.2 L 389.2 277.6 L 389.1 277.5 L 389.1 274.3 L 388.6 273.0 L 388.0 272.5 L 387.2 272.1 L 386.1 271.9 L 370.8 271.9 L 370.7 271.8 L 343.0 271.9 L 341.6 272.4 L 341.0 272.8 L 340.4 273.5 L 337.9 278.5 L 337.0 280.7 L 335.8 282.9 L 335.5 283.8 L 331.3 292.7 L 330.0 295.8 L 322.5 311.6 L 322.0 313.0 L 319.8 317.3 L 318.9 319.6 L 312.1 333.8 L 310.3 338.2 L 308.3 342.0 L 307.4 344.3 L 304.6 350.1 L 303.1 353.5 L 301.4 356.8 L 300.1 359.9 L 298.8 362.4 L 298.6 363.3 L 294.8 371.0 L 292.7 375.9 L 290.8 379.6 L 289.9 381.8 L 287.6 386.4 L 287.1 387.8 L 284.7 392.8 L 283.1 396.4 L 281.7 399.1 L 280.2 402.8 L 275.9 411.5 L 274.8 414.1 L 266.0 432.9 L 264.0 437.4 L 261.0 443.6 L 259.2 447.8 L 255.1 456.3 L 254.6 457.7 L 254.0 458.8 L 253.5 459.2 L 253.0 459.2 L 252.3 458.5 L 251.7 457.3 L 251.1 455.7 L 246.5 446.6 L 240.8 434.7 L 236.6 426.3 L 234.9 422.6 L 232.7 418.4 L 226.1 404.8 L 222.9 398.4 L 221.9 396.1 L 218.1 388.5 L 211.9 375.6 L 202.9 357.6 L 201.8 355.1 L 199.9 351.4 L 199.5 350.3 L 196.5 344.5 L 196.1 343.4 L 193.6 338.6 L 191.9 334.8 L 188.2 327.4 L 185.5 321.7 L 179.9 310.6 L 179.1 308.7 L 176.3 303.1 L 175.9 302.1 L 169.0 288.3 L 168.7 287.4 L 165.6 281.5 L 163.5 276.7 L 161.6 273.1 L 160.6 272.3 L 159.3 271.9 L 152.7 271.9 L 152.6 271.8 L 151.6 271.9 L 117.8 271.8 L 115.6 271.9 L 114.7 272.1 L 114.0 272.5 Z M 364.1 189.3 L 363.5 189.7 L 363.2 190.3 L 362.3 192.9 L 359.1 199.4 L 356.9 203.0 L 354.7 205.8 L 351.7 208.9 L 348.2 211.5 L 343.2 214.2 L 339.4 215.9 L 337.5 217.2 L 335.9 218.8 L 335.3 220.2 L 335.0 221.9 L 335.2 222.9 L 335.8 224.5 L 336.3 225.2 L 337.7 226.6 L 339.2 227.7 L 345.1 230.3 L 347.6 231.8 L 351.7 234.8 L 353.8 237.0 L 357.0 241.0 L 360.0 245.9 L 360.6 247.6 L 362.1 250.6 L 363.3 253.7 L 363.8 254.3 L 364.3 254.4 L 365.0 253.9 L 367.6 247.5 L 369.7 243.6 L 371.6 240.6 L 374.3 237.1 L 376.8 234.7 L 381.5 231.4 L 384.3 229.8 L 389.9 227.3 L 391.4 226.1 L 392.2 225.2 L 392.8 224.1 L 393.2 222.8 L 393.2 220.8 L 392.5 218.8 L 390.8 217.0 L 389.5 216.1 L 384.4 213.8 L 380.6 211.8 L 376.7 208.9 L 374.3 206.4 L 372.2 204.0 L 369.8 200.3 L 367.9 196.7 L 365.0 189.8 L 364.6 189.4 Z M 414.8 612.7 L 414.4 613.3 L 414.3 613.9 L 414.3 620.7 L 414.4 620.8 L 414.3 641.8 L 414.4 641.9 L 414.4 650.9 L 414.9 651.5 L 415.7 651.7 L 416.5 651.6 L 443.6 651.7 L 444.2 651.5 L 444.5 651.1 L 444.7 650.6 L 444.7 645.5 L 444.5 645.0 L 443.9 644.5 L 424.6 644.5 L 423.7 644.1 L 423.3 643.4 L 423.3 636.6 L 423.6 635.9 L 423.9 635.6 L 424.3 635.4 L 430.5 635.3 L 430.6 635.4 L 440.6 635.3 L 440.9 635.2 L 441.4 634.7 L 441.5 634.4 L 441.5 631.1 L 441.6 631.0 L 441.5 629.1 L 441.1 628.6 L 440.6 628.4 L 437.7 628.4 L 437.6 628.3 L 424.6 628.4 L 423.9 628.1 L 423.4 627.4 L 423.3 626.7 L 423.4 625.9 L 423.3 620.8 L 423.5 620.3 L 423.9 619.9 L 424.4 619.7 L 442.8 619.7 L 443.6 619.4 L 444.0 618.8 L 444.0 614.3 L 444.1 614.2 L 444.0 613.3 L 443.8 612.9 L 443.0 612.5 L 415.3 612.5 Z M 397.2 612.5 L 396.7 612.7 L 396.3 613.3 L 396.3 650.7 L 396.7 651.4 L 397.5 651.7 L 404.5 651.6 L 405.1 651.1 L 405.3 650.5 L 405.3 613.4 L 404.8 612.7 L 404.3 612.5 Z M 357.7 612.8 L 357.3 613.4 L 357.3 618.8 L 357.8 619.6 L 358.3 619.8 L 368.6 619.8 L 369.2 620.0 L 369.6 620.4 L 369.8 620.9 L 369.9 625.3 L 369.8 625.4 L 369.9 626.3 L 369.9 629.4 L 369.8 629.5 L 369.9 649.9 L 369.8 650.0 L 370.0 651.1 L 370.4 651.5 L 371.1 651.7 L 377.2 651.7 L 378.2 651.5 L 378.7 651.0 L 378.8 650.7 L 378.8 620.9 L 378.9 620.6 L 379.4 620.0 L 380.2 619.8 L 390.4 619.8 L 390.9 619.6 L 391.2 619.3 L 391.4 618.6 L 391.4 613.5 L 391.2 613.0 L 390.6 612.6 L 390.1 612.5 L 358.7 612.5 Z M 321.4 612.7 L 320.9 613.4 L 320.9 639.9 L 320.8 640.0 L 320.9 647.8 L 320.8 648.1 L 320.9 648.2 L 320.9 650.8 L 321.1 651.2 L 321.4 651.5 L 322.0 651.7 L 328.8 651.7 L 329.3 651.5 L 329.7 651.1 L 329.9 650.4 L 329.8 642.2 L 330.0 641.5 L 330.4 641.1 L 331.3 640.8 L 337.1 640.8 L 338.2 641.1 L 338.9 641.8 L 340.7 644.1 L 345.4 651.0 L 345.9 651.4 L 346.7 651.7 L 353.7 651.7 L 354.4 651.5 L 354.7 651.2 L 354.7 650.7 L 347.3 639.9 L 347.4 639.0 L 347.9 638.5 L 349.3 637.7 L 350.6 636.7 L 352.3 634.9 L 353.9 632.0 L 354.4 630.2 L 354.8 627.5 L 354.7 624.5 L 354.5 623.6 L 353.5 620.6 L 352.0 618.1 L 349.8 616.0 L 347.4 614.5 L 345.3 613.6 L 341.9 612.8 L 339.8 612.5 L 322.0 612.5 Z M 330.0 620.5 L 330.5 620.0 L 331.1 619.8 L 338.1 619.8 L 340.8 620.2 L 341.6 620.5 L 343.2 621.4 L 344.3 622.4 L 344.8 623.1 L 345.2 623.9 L 345.7 625.6 L 345.7 627.6 L 345.4 629.0 L 344.3 631.0 L 342.8 632.3 L 341.3 633.1 L 339.6 633.5 L 331.1 633.6 L 330.5 633.4 L 330.1 633.0 L 329.8 632.1 L 329.8 629.7 L 329.9 629.6 L 329.8 621.3 Z M 283.5 612.8 L 283.2 613.4 L 283.2 616.6 L 283.1 616.7 L 283.1 624.3 L 283.2 624.4 L 283.1 650.3 L 283.3 651.1 L 284.0 651.6 L 284.6 651.7 L 297.5 651.7 L 297.6 651.6 L 297.7 651.7 L 312.0 651.7 L 312.9 651.5 L 313.3 651.1 L 313.5 650.5 L 313.5 645.4 L 313.3 645.0 L 312.6 644.5 L 296.8 644.5 L 296.7 644.4 L 293.6 644.5 L 292.7 644.2 L 292.4 643.9 L 292.1 643.1 L 292.2 636.4 L 292.3 636.1 L 292.8 635.5 L 293.9 635.3 L 296.6 635.3 L 296.7 635.4 L 308.4 635.3 L 308.7 635.4 L 309.5 635.3 L 309.9 635.1 L 310.4 634.1 L 310.4 629.6 L 310.2 628.9 L 309.5 628.4 L 293.2 628.4 L 292.8 628.2 L 292.4 627.8 L 292.1 626.9 L 292.1 622.2 L 292.2 620.8 L 292.4 620.3 L 292.8 619.9 L 293.3 619.7 L 311.5 619.7 L 311.9 619.6 L 312.4 619.3 L 312.7 618.7 L 312.7 613.5 L 312.4 612.9 L 311.5 612.5 L 284.2 612.5 Z M 154.8 612.8 L 154.4 613.7 L 154.4 617.6 L 154.5 617.7 L 154.4 650.0 L 154.5 650.8 L 154.7 651.2 L 155.5 651.7 L 162.4 651.7 L 163.0 651.5 L 163.5 650.8 L 163.5 641.8 L 163.6 641.5 L 164.1 641.0 L 164.6 640.8 L 171.2 640.8 L 171.7 641.0 L 172.5 641.7 L 176.4 647.4 L 178.6 650.5 L 179.4 651.3 L 180.4 651.7 L 185.9 651.7 L 187.7 651.6 L 188.2 651.4 L 188.4 651.1 L 188.2 650.3 L 181.2 640.4 L 180.9 639.7 L 181.0 639.1 L 181.7 638.4 L 183.2 637.5 L 184.1 636.7 L 186.1 634.6 L 187.3 632.6 L 187.8 631.3 L 188.3 629.2 L 188.4 624.9 L 188.0 622.8 L 187.5 621.3 L 186.6 619.5 L 184.9 617.4 L 183.8 616.4 L 182.1 615.1 L 179.1 613.7 L 175.9 612.8 L 171.9 612.5 L 155.7 612.5 Z M 163.7 620.4 L 164.1 620.0 L 164.6 619.8 L 171.7 619.8 L 174.6 620.3 L 175.5 620.6 L 176.7 621.3 L 177.8 622.4 L 178.3 623.1 L 179.0 624.5 L 179.3 625.9 L 179.2 628.2 L 178.8 629.5 L 178.2 630.6 L 177.0 631.9 L 176.0 632.6 L 173.7 633.4 L 171.3 633.6 L 164.8 633.6 L 164.0 633.3 L 163.6 632.8 L 163.5 632.3 L 163.5 620.9 Z M 140.4 614.6 L 138.4 613.7 L 136.0 613.0 L 131.9 612.5 L 115.0 612.5 L 114.4 612.6 L 113.9 612.9 L 113.6 613.7 L 113.6 627.1 L 113.7 627.2 L 113.6 650.5 L 113.8 651.1 L 114.2 651.5 L 117.1 651.7 L 121.4 651.7 L 122.4 651.3 L 122.7 650.7 L 122.7 642.0 L 122.9 641.5 L 123.2 641.1 L 123.9 640.9 L 132.2 640.9 L 134.9 640.6 L 137.5 640.0 L 139.5 639.3 L 141.1 638.5 L 142.2 637.7 L 144.3 635.9 L 145.3 634.6 L 146.8 631.8 L 147.5 628.6 L 147.6 627.0 L 147.3 623.3 L 146.7 621.3 L 145.3 618.7 L 143.2 616.5 Z M 122.9 620.4 L 123.2 620.0 L 123.9 619.8 L 132.1 619.9 L 134.6 620.6 L 135.9 621.4 L 137.2 622.6 L 137.6 623.2 L 138.1 624.3 L 138.4 625.4 L 138.3 628.5 L 138.0 629.5 L 137.2 630.8 L 136.4 631.7 L 135.7 632.2 L 134.6 632.8 L 132.3 633.4 L 123.9 633.5 L 123.3 633.3 L 122.9 632.8 L 122.7 632.2 L 122.7 620.9 Z M 270.4 615.1 L 267.6 613.7 L 263.5 612.7 L 260.6 612.5 L 244.5 612.5 L 243.8 612.5 L 243.2 612.8 L 242.9 613.3 L 242.9 642.2 L 242.8 642.3 L 242.9 649.2 L 242.8 650.1 L 242.9 650.8 L 243.4 651.5 L 244.1 651.7 L 245.0 651.6 L 250.7 651.7 L 251.2 651.5 L 251.6 651.1 L 251.8 650.5 L 251.9 641.8 L 252.5 641.1 L 253.3 640.9 L 262.5 640.8 L 264.2 640.6 L 266.3 640.1 L 268.5 639.3 L 270.4 638.3 L 271.6 637.5 L 273.6 635.8 L 274.6 634.5 L 275.9 632.0 L 276.6 629.4 L 276.7 624.8 L 276.5 623.6 L 275.7 621.1 L 274.5 618.7 L 272.3 616.4 Z M 252.0 620.4 L 252.3 620.1 L 253.1 619.8 L 260.4 619.8 L 262.9 620.3 L 265.2 621.4 L 266.1 622.2 L 266.8 623.1 L 267.6 625.4 L 267.7 627.3 L 267.5 628.5 L 267.1 629.8 L 266.5 630.7 L 265.4 631.9 L 264.8 632.3 L 263.1 633.0 L 261.5 633.4 L 253.2 633.6 L 252.3 633.3 L 251.8 632.6 L 251.8 621.0 Z M 209.7 612.3 L 207.6 612.7 L 205.5 613.4 L 203.6 614.3 L 200.7 616.1 L 198.5 618.0 L 197.3 619.3 L 195.6 621.8 L 194.5 623.9 L 193.8 625.7 L 193.0 629.6 L 192.9 634.0 L 193.5 637.4 L 194.6 640.5 L 195.4 642.1 L 196.9 644.5 L 200.1 647.7 L 201.1 648.5 L 203.0 649.6 L 205.0 650.6 L 206.4 651.1 L 209.8 652.0 L 213.0 652.4 L 216.9 652.3 L 221.2 651.4 L 224.2 650.3 L 226.0 649.3 L 227.9 648.1 L 230.5 645.8 L 232.1 643.7 L 233.1 642.2 L 234.8 638.4 L 235.6 634.6 L 235.7 631.7 L 235.5 629.1 L 234.8 626.0 L 234.2 624.4 L 232.9 621.8 L 231.2 619.2 L 228.8 616.9 L 226.4 615.2 L 224.8 614.2 L 221.3 612.8 L 217.6 612.1 L 212.4 612.0 Z M 211.0 619.9 L 213.1 619.6 L 216.4 619.7 L 218.7 620.3 L 220.4 621.1 L 222.7 622.8 L 223.9 624.1 L 224.7 625.1 L 226.1 628.6 L 226.5 631.5 L 226.3 634.8 L 226 636.3 L 224.9 638.7 L 223.5 640.7 L 221.6 642.4 L 220.6 643.0 L 217.9 644.2 L 215.1 644.6 L 212.0 644.5 L 210.0 644.0 L 207.8 642.9 L 206.3 641.9 L 204.4 639.9 L 203.2 637.9 L 202.3 635.6 L 201.9 632.5 L 202.0 630.4 L 202.6 627.8 L 203.7 625.4 L 205.0 623.7 L 207.2 621.7 L 209.1 620.6 Z M 460.0 612.5 L 458.6 612.9 L 456.5 613.8 L 454.7 614.9 L 452.3 617.0 L 451.2 618.5 L 450.7 619.5 L 450.2 621.3 L 449.9 623.0 L 450.0 625.8 L 450.5 628.1 L 451.5 629.9 L 453.3 631.7 L 454.8 632.7 L 456.2 633.4 L 459.2 634.6 L 460.7 634.9 L 464.7 636.1 L 467.2 636.6 L 469.9 637.5 L 470.8 638.0 L 471.8 638.9 L 472.3 639.7 L 472.5 640.3 L 472.4 642.1 L 472.0 642.8 L 470.9 643.9 L 470.0 644.4 L 468.4 644.9 L 467.0 645.1 L 463.2 645.1 L 458.8 644.3 L 456.2 643.3 L 452.9 641.7 L 452.2 641.7 L 451.5 642.4 L 449.6 646.6 L 449.4 647.3 L 449.5 647.9 L 450.0 648.5 L 450.5 648.8 L 453.3 650.2 L 455.7 651.0 L 460.0 652.0 L 463.7 652.3 L 469.2 652.1 L 473.4 651.0 L 475.4 650.1 L 477.8 648.6 L 479.0 647.4 L 480.0 646.1 L 480.8 644.3 L 481.5 641.6 L 481.5 639.5 L 481.2 637.4 L 480.5 635.3 L 479.9 634.4 L 478.3 632.8 L 476.7 631.7 L 475.1 630.9 L 471.6 629.7 L 463.4 627.6 L 460.6 626.4 L 459.3 625.2 L 458.9 624.4 L 458.8 623.2 L 459.2 621.9 L 459.6 621.3 L 460.8 620.2 L 463.1 619.3 L 465.2 619.0 L 468.5 619.1 L 471.0 619.6 L 472.7 620.1 L 475.8 621.5 L 476.9 621.6 L 477.4 621.2 L 478.0 620.1 L 479.5 616.4 L 479.6 615.9 L 479.5 615.4 L 478.7 614.6 L 476.2 613.5 L 472.9 612.5 L 470.1 612.1 L 464.9 611.9 Z M 451.7 564.1 L 451.2 564.7 L 451.2 571.3 L 451.1 571.4 L 451.1 575.9 L 451.2 576 L 451.1 592.9 L 451.2 593.0 L 451.2 602.1 L 451.4 602.6 L 452.0 603.1 L 452.9 603.2 L 453.1 603.1 L 480.7 603.1 L 481.0 602.9 L 481.5 602.1 L 481.5 597.1 L 481.3 596.5 L 480.9 596.1 L 480.3 595.9 L 461.2 595.9 L 460.7 595.7 L 460.3 595.3 L 460.1 594.7 L 460.2 587.9 L 460.7 587.1 L 461.4 586.8 L 477.0 586.8 L 477.8 586.6 L 478.2 586.2 L 478.4 585.6 L 478.4 580.9 L 478.2 580.4 L 477.6 579.9 L 477.3 579.8 L 461.4 579.8 L 460.8 579.6 L 460.3 579.1 L 460.1 578.5 L 460.1 572.6 L 460.3 571.8 L 460.8 571.3 L 461.3 571.1 L 478.6 571.1 L 479.3 571.2 L 480.2 571.0 L 480.7 570.5 L 480.8 569.1 L 480.8 565.0 L 480.7 564.4 L 479.9 563.9 L 452.3 563.9 Z M 354.7 564.2 L 354.2 564.8 L 352.2 569.3 L 350.0 574.5 L 345.7 583.8 L 344.0 588.0 L 342.7 590.4 L 340.4 596.0 L 339.0 598.8 L 337.7 601.9 L 337.8 602.8 L 338.4 603.1 L 345.7 603.1 L 346.2 602.9 L 346.7 602.4 L 349.5 595.5 L 350.1 594.9 L 350.6 594.7 L 367.3 594.7 L 367.9 595.0 L 368.5 595.7 L 369.3 597.4 L 370.9 601.5 L 371.6 602.8 L 372.2 603.1 L 373.0 603.2 L 379.8 603.1 L 380.3 602.9 L 380.6 602.4 L 380.4 601.5 L 377.5 595.2 L 375.5 590.5 L 374.5 588.6 L 373.9 587.1 L 372.9 585.1 L 372.3 583.4 L 371.4 581.6 L 370.6 579.5 L 369.7 577.8 L 364.0 564.8 L 363.5 564.2 L 362.7 563.9 L 355.4 563.9 Z M 358.9 574.0 L 359.4 574.1 L 359.9 574.9 L 361.4 578.7 L 364.7 586.3 L 364.8 587.2 L 364.4 587.7 L 364.0 587.9 L 354.7 588.0 L 353.6 587.7 L 353.3 587.2 L 353.3 586.5 L 357.6 576.3 L 357.9 575.4 L 358.3 574.6 Z M 219.1 564.4 L 218.9 565.2 L 218.9 575.2 L 219.0 575.3 L 218.9 601.9 L 219.1 602.6 L 219.5 603.0 L 226.2 603.1 L 226.3 603.2 L 238.1 603.1 L 242.3 602.6 L 246.1 601.5 L 249.1 600.1 L 251.3 598.6 L 253.5 596.6 L 255.1 594.6 L 256.3 592.5 L 257.0 591.0 L 257.7 588.9 L 258.1 587.1 L 258.3 582.7 L 257.9 579.1 L 257.5 577.5 L 256.7 575.4 L 255.0 572.3 L 253.3 570.2 L 252.0 569.0 L 250.0 567.5 L 247.1 565.9 L 243.7 564.7 L 240.5 564.1 L 238.0 563.9 L 219.9 563.9 Z M 228.4 571.6 L 229.0 571.3 L 236.4 571.3 L 238.2 571.4 L 239.9 571.7 L 241.9 572.3 L 243.9 573.3 L 245.7 574.7 L 247.1 576.2 L 248.0 577.7 L 248.9 580.2 L 249.2 582.2 L 249.2 584.9 L 248.9 586.9 L 248.3 588.6 L 247.1 590.8 L 245.3 592.8 L 244.0 593.8 L 242.3 594.6 L 240.6 595.2 L 239.0 595.5 L 235.7 595.8 L 233.2 595.7 L 229.4 595.8 L 228.9 595.7 L 228.2 595.2 L 227.9 594.4 L 228.0 592.2 L 227.9 572.6 Z M 185.2 563.9 L 184.4 564.2 L 184.1 564.8 L 184.1 571.2 L 184.0 571.3 L 184.1 573.5 L 184.0 601.7 L 184.1 602.3 L 184.5 602.9 L 185.4 603.2 L 192.2 603.1 L 192.5 603.0 L 193.0 602.5 L 193.2 601.6 L 193.1 564.9 L 192.9 564.4 L 192.2 563.9 Z M 113.8 564.4 L 113.6 565.1 L 113.6 575.3 L 113.7 575.4 L 113.6 602.1 L 113.8 602.6 L 114.2 603.0 L 116.8 603.2 L 120.5 603.2 L 121.5 603.0 L 122.1 602.2 L 122.1 594.2 L 122.2 594.1 L 122.1 583.3 L 122.2 582.3 L 122.6 581.8 L 123.0 581.9 L 123.7 582.6 L 133.1 598.1 L 133.9 598.8 L 135.2 599.0 L 137.1 598.9 L 137.8 598.6 L 138.2 598.2 L 141.0 593.8 L 142.4 591.0 L 144.0 588.5 L 147.6 582.1 L 148.6 581.2 L 148.8 581.2 L 149.2 581.6 L 149.3 582 L 149.3 602.0 L 149.4 602.4 L 149.9 603.0 L 151.0 603.2 L 156.8 603.1 L 157.3 602.9 L 157.7 602.5 L 157.9 601.6 L 157.8 575.8 L 157.7 575.7 L 157.8 575.5 L 157.8 572.1 L 157.7 572.0 L 157.8 565.1 L 157.4 564.2 L 156.7 563.9 L 151.1 563.9 L 150.5 564.1 L 150.0 564.5 L 147.4 568.6 L 145.3 572.6 L 144.0 574.5 L 136.7 586.9 L 136.0 587.5 L 135.3 587.4 L 134.6 586.4 L 121.7 564.8 L 121.0 564.1 L 120.4 563.9 L 114.6 563.9 Z M 428.9 564.0 L 428.0 563.8 L 396.4 563.9 L 395.7 564.3 L 395.5 564.7 L 395.4 569.9 L 395.5 570.4 L 395.8 571.0 L 396.2 571.2 L 401.2 571.2 L 401.3 571.3 L 406.3 571.2 L 407.4 571.5 L 407.9 572.2 L 408 572.6 L 408 602.1 L 408.4 602.9 L 408.8 603.1 L 416.0 603.1 L 416.7 602.7 L 417.0 601.6 L 417.0 572.4 L 417.2 571.9 L 417.7 571.4 L 418.6 571.2 L 423.8 571.3 L 423.9 571.2 L 428.6 571.2 L 429.1 571.0 L 429.5 570.4 L 429.6 570 L 429.6 566.3 L 429.5 566.2 L 429.6 565.5 L 429.5 564.7 L 429.2 564.2 Z M 294.0 564.2 L 292.4 564.8 L 289.3 566.3 L 287.9 567.2 L 286.0 568.8 L 283.3 571.7 L 282.2 573.5 L 281.3 575.4 L 280.4 578.1 L 280.0 580.0 L 279.8 581.9 L 279.8 585.5 L 280.0 587.4 L 281.2 591.6 L 282.4 593.9 L 283.4 595.4 L 284.7 597.0 L 287.5 599.6 L 289.8 601.0 L 291.6 601.9 L 294.5 603.0 L 299.7 603.8 L 304.5 603.6 L 308.9 602.7 L 312.1 601.5 L 314.2 600.5 L 316.5 599.0 L 316.8 598.5 L 317 597.5 L 316.9 595.8 L 317 584.2 L 316.5 583.2 L 315.6 582.9 L 310.0 582.9 L 309.3 583.1 L 308.9 583.5 L 308.7 584.1 L 308.7 593.6 L 308.5 594.1 L 307.8 594.8 L 305.3 595.7 L 303.1 596.1 L 300.7 596.1 L 298.5 595.8 L 295.6 594.8 L 294.1 594.0 L 292.1 592.2 L 290.3 589.7 L 289.2 587.0 L 288.8 584.1 L 288.9 582.0 L 289.3 579.9 L 290.6 576.8 L 291.8 575.3 L 293.1 573.9 L 294.8 572.7 L 296.0 572.1 L 298.0 571.4 L 300.3 571.0 L 304.1 571.1 L 307.3 572.1 L 309.4 573.3 L 311.0 574.7 L 311.4 574.9 L 312.2 574.9 L 312.6 574.7 L 317 570.6 L 317.1 570.2 L 317.0 569.6 L 314.9 567.5 L 312.2 565.8 L 309.5 564.5 L 307.5 563.9 L 303.6 563.4 L 299.5 563.3 Z M 294.0 564.2 "/></svg><div><span data-i="brand">Midgate CRM</span><small data-i="sub">Properties</small></div></div>
+ <nav id="nav"></nav>
+ <div class="tools"><span class="tag" id="me" hidden style="background:var(--royal);color:#fff"></span><button class="btn" id="addLead" data-i="addLead">+ Lead</button><button class="btn alt" id="cfg" aria-label="Customize labels" title="Customize labels">⚙</button><button class="btn alt" id="lang">العربية</button></div>
+</div></header>
+<div class="banner" id="banner" hidden></div>
+<main id="view"></main>
+<dialog id="dlg"><div class="dh"><span id="dlgT"></span><button id="dlgX" aria-label="close">×</button></div><div class="db" id="dlgB"></div></dialog>
+<div class="toast" id="toast" hidden></div>
+<script>
+var LANG='en';try{LANG=localStorage.getItem('mg-crm-lang')||'en'}catch(e){}
+var T={
+brand:['Midgate CRM','ميدجيت CRM'],sub:['Properties','العقارية'],
+dash:['Dashboard','لوحة المتابعة'],pipe:['Pipeline','مراحل البيع'],leads:['Leads','العملاء'],units:['Units','الوحدات'],
+addLead:['+ Lead','+ عميل'],addUnit:['+ Unit','+ وحدة'],
+total:['Total leads','إجمالي العملاء'],newWeek:['New this week','جدد هذا الأسبوع'],open:['Open deals','صفقات مفتوحة'],value:['Pipeline value','قيمة الصفقات'],conv:['Conversion','نسبة الإغلاق'],
+funnel:['Leads by stage','العملاء حسب المرحلة'],bySource:['Leads by source','العملاء حسب المصدر'],followups:['Follow-ups due','متابعات مستحقة'],noFollow:['Nothing due. Nice work.','لا توجد متابعات مستحقة.'],
+overdue:['Overdue','متأخر'],today:['Today','اليوم'],
+new:['New','جديد'],contacted:['Contacted','تم التواصل'],viewing:['Viewing','معاينة'],negotiation:['Negotiation','تفاوض'],reserved:['Reserved','حجز'],closed:['Closed','تم البيع'],lost:['Lost','مفقود'],
+name:['Name','الاسم'],phone:['Phone','الهاتف'],source:['Source','المصدر'],type:['Type','النوع'],area:['Area','المنطقة'],budget:['Budget (M EGP)','الميزانية (مليون ج.م)'],beds:['Bedrooms','الغرف'],stage:['Stage','المرحلة'],agent:['Agent','المسؤول'],follow:['Next follow-up','المتابعة القادمة'],
+apt:['Apartment','شقة'],villa:['Villa','فيلا'],office:['Office','مكتب'],any:['Any','الكل'],
+fb:['Facebook','فيسبوك'],ig:['Instagram','إنستجرام'],wa:['WhatsApp','واتساب'],web:['Website','الموقع'],ref:['Referral','ترشيح'],walk:['Walk-in','زيارة مباشرة'],
+nc:['New Cairo','القاهرة الجديدة'],cap:['New Capital','العاصمة الإدارية'],sz:['Sheikh Zayed','الشيخ زايد'],md:['Madinaty','مدينتي'],
+search:['Search name or phone…','ابحث بالاسم أو الهاتف…'],allStages:['All stages','كل المراحل'],allSources:['All sources','كل المصادر'],allAgents:['All agents','كل المسؤولين'],
+save:['Save','حفظ'],cancel:['Cancel','إلغاء'],del:['Delete','حذف'],confirmDel:['Confirm delete','تأكيد الحذف'],call:['Call','اتصال'],whats:['WhatsApp','واتساب'],
+notes:['Activity','النشاط'],addNote:['Add note','أضف ملاحظة'],notePh:['Call summary, objections, next step…','ملخص المكالمة، الاعتراضات، الخطوة التالية…'],
+matches:['Matching units','وحدات مناسبة'],noMatch:['No available unit fits yet.','لا توجد وحدة مناسبة حاليا.'],
+newLead:['New lead','عميل جديد'],editLead:['Lead','بيانات العميل'],newUnit:['New unit','وحدة جديدة'],editUnit:['Unit','بيانات الوحدة'],
+code:['Code','الكود'],project:['Project','المشروع'],price:['Price (M EGP)','السعر (مليون ج.م)'],size:['Size (m²)','المساحة (م²)'],status:['Status','الحالة'],
+available:['Available','متاحة'],unitReserved:['Reserved','محجوزة'],sold:['Sold','مباعة'],
+M:['M EGP','مليون ج.م'],none:['No results.','لا توجد نتائج.'],
+demo:['Demo mode: sample data, changes are not saved. Open inside Claude, signed in, to save.','وضع تجريبي: بيانات تجريبية ولا يتم حفظ التعديلات. افتح الصفحة داخل Claude بعد تسجيل الدخول للحفظ.'],
+empty:['No data yet.','لا توجد بيانات بعد.'],loadSample:['Load sample data','تحميل بيانات تجريبية'],
+readonly:['View only: you can read but not edit.','عرض فقط: يمكنك القراءة دون التعديل.'],
+cfgT:['Customize labels','تخصيص الأسماء'],cfgHint:['Type a new name in English, Arabic or both. Leave blank to keep the original.','اكتب الاسم الجديد بالإنجليزية أو العربية أو الاثنين. اترك الخانة فارغة للإبقاء على الاسم الأصلي.'],reset:['Reset all','استعادة الكل'],gNav:['Tabs and buttons','التبويبات والأزرار'],gStage:['Pipeline stages','مراحل البيع'],gSrc:['Lead sources','مصادر العملاء'],gType:['Property types and areas','أنواع العقارات والمناطق'],gBrand:['App name','اسم التطبيق'],
+imp:['Import','استيراد'],impT:['Import from Excel','استيراد من إكسل'],impLeads:['Import leads','استيراد عملاء'],impUnits:['Import units','استيراد وحدات'],
+impHint:['Choose an Excel (.xlsx) or CSV file, or paste the cells copied from Excel. The first row must be the column names.','اختر ملف إكسل (.xlsx) أو CSV، أو الصق الخلايا المنسوخة من إكسل. الصف الأول يجب أن يحتوي على أسماء الأعمدة.'],
+impFile:['Choose file','اختر ملف'],impPaste:['…or paste here','…أو الصق هنا'],impMap:['Match your columns','طابق الأعمدة'],skip:['Skip this column','تجاهل هذا العمود'],
+impGo:['Import','استيراد'],impRows:['rows found','صف'],impDone:['Imported','تم استيراد'],impDup:['skipped (already exist)','تم تجاهلها (موجودة)'],impNone:['No rows found. Check the first row has column names.','لم يتم العثور على صفوف. تأكد أن الصف الأول يحتوي على أسماء الأعمدة.'],impNoLib:['Could not read the Excel file here. Save it as CSV, or paste the cells instead.','تعذر قراءة ملف إكسل. احفظه بصيغة CSV أو الصق الخلايا بدلا من ذلك.'],
+copyTpl:['Copy column headers','نسخ عناوين الأعمدة'],copied:['Copied','تم النسخ'],
+gData:['Backup','النسخ الاحتياطي'],bkCopy:['Copy backup','نسخ احتياطي'],bkRestore:['Restore from backup','استعادة من نسخة'],bkPh:['Paste a backup here to restore','الصق النسخة الاحتياطية هنا للاستعادة'],bkBad:['That is not a valid backup.','النسخة غير صالحة.'],
+local:['Data is saved on this device only. Copy a backup from ⚙ now and then.','البيانات محفوظة على هذا الجهاز فقط. انسخ نسخة احتياطية من ⚙ من وقت لآخر.'],
+roleOwner:['Owner','المالك'],roleAgent:['Agent','مندوب'],roleCustomer:['Customer','عميل'],
+team:['Team','الفريق'],mine:['My file','ملفي'],unassigned:['Unassigned','غير مسند'],agentN:['Agent','مندوب'],
+custId:['Customer account code (optional)','كود حساب العميل (اختياري)'],shared:['Message shown to the customer','رسالة تظهر للعميل'],
+myCode:['Your customer code','كود العميل الخاص بك'],copyCode:['Copy code','نسخ الكود'],myCodeHint:['Give this code to your agent so they can link your file to your account.','أعط هذا الكود لمندوبك ليربط ملفك بحسابك.'],
+myFile:['Your file','ملفك'],noFile:['No file is linked to your account yet.','لا يوجد ملف مرتبط بحسابك بعد.'],
+invite:['Invite agents from Claude\'s Share menu as Contributor, and customers as Viewer. Each agent appears here after opening the app once.','ادع المناديب من قائمة المشاركة في Claude بصلاحية Contributor، والعملاء بصلاحية Viewer. يظهر كل مندوب هنا بعد فتح التطبيق مرة.'],
+noStaff:['No agents yet.','لا يوجد مناديب بعد.'],staffAcct:['Account','الحساب'],staffName:['Display name','اسم العرض'],agentsPerf:['Leads by agent','العملاء حسب المندوب'],
+conn:['Connecting…','جاري الاتصال…'],noReach:['Can\'t reach saved data yet. Showing what is loaded.','تعذر الوصول إلى البيانات المحفوظة. يتم عرض ما تم تحميله.'],
+saved:['Saved','تم الحفظ'],noPerm:['Not allowed to save changes.','غير مسموح بحفظ التعديلات.'],
+nameReq:['Name is required','الاسم مطلوب'],
+by:['by','بواسطة'],lastDays:['days ago','منذ أيام'],hint:['Drag cards between columns, or open a card to change its stage.','اسحب البطاقات بين الأعمدة أو افتح البطاقة لتغيير المرحلة.']
+};
+function t(k){var o=S.labels[LANG==='ar'?'ar':'en'];if(o&&o[k])return o[k];var v=T[k];return v?v[LANG==='ar'?1:0]:k}
+var STAGES=['new','contacted','viewing','negotiation','reserved','closed','lost'];
+var SOURCES=['fb','ig','wa','web','ref','walk'],TYPES=['apt','villa','office'],AREAS=['nc','cap','sz','md'],AGENTS=['Ahmed','Sara','Omar'];
+var UST=['available','reserved','sold'];
+var S={role:'owner',me:'',staff:{},names:{},pool:[],al:{},portal:null,unsubs:{},labels:{en:{},ar:{}},leads:[],units:[],mode:'loading',db:null,ro:false,loaded:{l:false,u:false},view:'dash',f:{q:'',stage:'',source:'',agent:''},uf:{q:'',type:'',status:''}};
+
+/* ---------- helpers ---------- */
+function h(tag,a,kids){var e=document.createElement(tag);if(a)for(var k in a){var v=a[k];if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v)}(kids||[]).forEach(function(c){if(c==null||c===false)return;e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+function $(id){return document.getElementById(id)}
+function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function iso(d){var y=d.getFullYear(),m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);return y+'-'+m+'-'+dd}
+function todayIso(){return iso(new Date())}
+function plusDays(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+function money(n){n=Number(n)||0;return (Math.round(n*100)/100).toLocaleString(LANG==='ar'?'ar-EG':'en-US')+' '+t('M')}
+function isOpen(l){return l.stage!=='closed'&&l.stage!=='lost'}
+function waNum(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('00')===0)d=d.slice(2);else if(d.charAt(0)==='0')d='20'+d.slice(1);return d}
+function toast(msg){var el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true},2200)}
+function stageTag(s){return h('span',{class:'tag'+(s==='closed'?' ok':s==='lost'?' bad':s==='negotiation'||s==='reserved'?' warn':''),text:t(s)})}
+function opt(v,label,sel){return h('option',{value:v,selected:sel?'selected':false,text:label})}
+
+/* ---------- data layer ---------- */
+function upsertLocal(col,obj){var arr=col==='leads'?S.leads:S.units,i=arr.findIndex(function(x){return x.id===obj.id});if(i<0)arr.push(obj);else arr[i]=obj}
+function removeLocal(col,id){var k=col==='leads'?'leads':'units';S[k]=S[k].filter(function(x){return x.id!==id})}
+var LS='mg-crm-data-v1';
+function persistLocal(){if(S.mode!=='local')return;try{localStorage.setItem(LS,JSON.stringify({leads:S.leads,units:S.units,labels:S.labels}))}catch(e){toast('Storage full or blocked')}}
+function loadLocal(){try{var d=JSON.parse(localStorage.getItem(LS)||'null');if(d){S.leads=d.leads||[];S.units=d.units||[];S.labels=d.labels||{en:{},ar:{}}}}catch(e){}}
+function agentName(id){if(!id)return t('unassigned');var s=S.staff[id];return (s&&s.name)||S.names[id]||(S.mode==='live'?t('agentN')+' '+String(id).slice(0,4):id)}
+function leadRef(l){return l.agent?S.db.collection('agentleads/'+l.agent+'/leads').doc(l.id):S.db.collection('leads').doc(l.id)}
+function syncPortal(l){if(S.mode!=='live'||!l.customerId)return;S.db.doc('portal/'+l.customerId).set({leadId:l.id,name:l.name,stage:l.stage,follow:l.follow||'',agentName:agentName(l.agent),msg:l.shared||'',type:l.type,area:l.area,budget:l.budget,updated:Date.now()}).catch(function(){})}
+function save(col,obj,prev){
+  if(S.mode!=='live'){upsertLocal(col,obj);persistLocal();render();return Promise.resolve()}
+  if(S.ro){toast(t('noPerm'));return Promise.resolve()}
+  if(col==='leads'){return leadRef(obj).set(obj).then(function(){if(prev!==undefined&&prev!==obj.agent)leadRef({id:obj.id,agent:prev}).delete().catch(function(){});syncPortal(obj);toast(t('saved'))},function(){toast(t('noPerm'))})}
+  return S.db.collection(col).doc(obj.id).set(obj).then(function(){toast(t('saved'))},function(){toast(t('noPerm'))});
+}
+function remove(col,id){
+  if(S.mode!=='live'){removeLocal(col,id);persistLocal();render();return Promise.resolve()}
+  if(S.ro){toast(t('noPerm'));return Promise.resolve()}
+  if(col==='leads'){var lx=S.leads.find(function(x){return x.id===id});if(lx)return leadRef(lx).delete().catch(function(){toast(t('noPerm'))});return Promise.resolve()}
+  return S.db.collection(col).doc(id).delete().catch(function(){toast(t('noPerm'))});
+}
+function sample(){
+  var L=[
+   ['Mona Hassan','0100 000 0001','fb','apt','nc',3.2,3,'new',0,-1,'Sara'],
+   ['Khaled Ibrahim','0100 000 0002','ig','villa','sz',12,4,'contacted',-3,1,'Ahmed'],
+   ['Nadia Farouk','0100 000 0003','wa','apt','cap',2.4,2,'viewing',-6,0,'Omar'],
+   ['Tamer Saleh','0100 000 0004','web','office','nc',5.5,0,'negotiation',-9,2,'Sara'],
+   ['Heba Mostafa','0100 000 0005','ref','apt','md',4.1,3,'reserved',-14,5,'Ahmed'],
+   ['Ali Mahmoud','0100 000 0006','fb','villa','cap',9.5,5,'new',0,-2,'Omar'],
+   ['Rania Adel','0100 000 0007','walk','apt','sz',3.8,3,'closed',-30,null,'Sara'],
+   ['Hossam Gad','0100 000 0008','ig','apt','nc',2.9,2,'lost',-21,null,'Ahmed'],
+   ['Salma Nabil','0100 000 0009','wa','office','cap',3.3,0,'contacted',-4,3,'Omar'],
+   ['Youssef Amr','0100 000 0010','fb','apt','md',4.6,3,'viewing',-7,1,'Sara'],
+   ['Dina Sherif','0100 000 0011','web','villa','nc',14,5,'negotiation',-11,0,'Ahmed'],
+   ['Mazen Zaki','0100 000 0012','ref','apt','sz',3.1,2,'new',-1,-3,'Omar']
+  ].map(function(r,i){var c=Date.now()+r[8]*864e5;return {id:'sl'+(i+1),name:r[0],phone:r[1],source:r[2],type:r[3],area:r[4],budget:r[5],beds:r[6],stage:r[7],agent:r[10],follow:r[9]==null?'':plusDays(r[9]),created:c,notes:[{t:c,x:'Enquiry received.',by:r[10]}]}});
+  var U=[
+   ['NC-A101','apt','nc','Palm Heights',3.1,3,165,'available'],['NC-A205','apt','nc','Palm Heights',2.8,2,128,'available'],
+   ['NC-V07','villa','nc','Palm Heights',13.5,5,420,'available'],['NC-O12','office','nc','Palm Heights',5.2,0,95,'available'],
+   ['CP-A310','apt','cap','Capital Gate',2.35,2,120,'available'],['CP-V02','villa','cap','Capital Gate',9.8,5,380,'reserved'],
+   ['SZ-A44','apt','sz','Zayed Crown',3.6,3,175,'available'],['SZ-V11','villa','sz','Zayed Crown',11.5,4,360,'available'],
+   ['MD-A18','apt','md','Madinaty Edge',4.2,3,155,'reserved'],['CP-O03','office','cap','Capital Gate',3.2,0,70,'available']
+  ].map(function(r,i){return {id:'su'+(i+1),code:r[0],type:r[1],area:r[2],project:r[3],price:r[4],beds:r[5],size:r[6],status:r[7]}});
+  return {L:L,U:U};
+}
+function seedSample(){var s=sample();if(S.mode==='live')s.L.forEach(function(x){x.agent=''});if(S.mode!=='live'){S.leads=s.L;S.units=s.U;persistLocal();render();return}
+  var ops=s.L.map(function(x){return leadRef(x).set(x)}).concat(s.U.map(function(x){return S.db.collection('units').doc(x.id).set(x)}));
+  Promise.all(ops).then(function(){toast(t('saved'))},function(){toast(t('noPerm'))})}
+
+/* ---------- render ---------- */
+function render(){
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t(e.getAttribute('data-i'))});
+  $('lang').textContent=LANG==='ar'?'English':'العربية';
+  var nav=$('nav');nav.textContent='';
+  var allowed=S.role==='customer'?[['mine','mine'],['units','units']]:[['dash','dash'],['pipe','pipe'],['leads','leads'],['units','units']].concat(S.role==='owner'&&S.mode==='live'?[['team','team']]:[]);
+  if(!allowed.some(function(p){return p[0]===S.view}))S.view=allowed[0][0];
+  $('cfg').hidden=S.role!=='owner';$('addLead').hidden=S.role==='customer';
+  var me=$('me');me.hidden=S.mode!=='live';me.textContent=t(S.role==='owner'?'roleOwner':S.role==='agent'?'roleAgent':'roleCustomer')+(S.names[S.me]?' · '+S.names[S.me]:'');
+  allowed.forEach(function(p){nav.appendChild(h('button',{class:S.view===p[0]?'on':'',text:t(p[1]),onclick:function(){S.view=p[0];render()}}))});
+  var b=$('banner');
+  if(S.mode==='demo'){b.hidden=false;b.textContent=t('demo')}
+  else if(S.mode==='local'){b.hidden=false;b.textContent=t('local')}
+  else if(S.mode==='loading'){b.hidden=false;b.textContent=t('conn')}
+  else if(S.mode==='stale'){b.hidden=false;b.textContent=t('noReach')}
+  else if(S.ro){b.hidden=false;b.textContent=t('readonly')}
+  else b.hidden=true;
+  var v=$('view');v.textContent='';
+  if(S.role!=='customer'&&S.mode!=='loading'&&S.mode!=='demo'&&(S.mode==='local'||(S.loaded.l&&S.loaded.u))&&!S.leads.length&&!S.units.length){
+    v.appendChild(h('div',{class:'empty'},[h('p',{text:t('empty')}),S.role==='owner'?h('p',{},[h('button',{class:'btn',text:t('loadSample'),onclick:seedSample})]):null]));return}
+  ({dash:vDash,pipe:vPipe,leads:vLeads,units:vUnits,team:vTeam,mine:vMine})[S.view](v);
+}
+function bars(rows,max){var m=max||Math.max.apply(null,rows.map(function(r){return r[1]}).concat([1]));return rows.map(function(r){return h('div',{class:'bar'},[h('span',{class:'lab',text:r[0]}),h('div',{class:'tr'},[h('div',{class:'fi',style:'width:'+Math.round(r[1]/m*100)+'%'})]),h('span',{class:'v',text:String(r[1])})])})}
+function vDash(v){
+  var L=S.leads,open=L.filter(isOpen),wk=Date.now()-7*864e5;
+  var closed=L.filter(function(l){return l.stage==='closed'}).length;
+  var val=L.filter(function(l){return ['viewing','negotiation','reserved'].indexOf(l.stage)>-1}).reduce(function(a,l){return a+(Number(l.budget)||0)},0);
+  var k=[[L.length,'total'],[L.filter(function(l){return l.created>=wk}).length,'newWeek'],[open.length,'open'],[money(val),'value'],[(L.length?Math.round(closed/L.length*100):0)+'%','conv']];
+  v.appendChild(h('div',{class:'kpis'},k.map(function(x){return h('div',{class:'kpi'},[h('div',{class:'n',text:String(x[0])}),h('div',{class:'l',text:t(x[1])})])})));
+  var td=todayIso(),due=open.filter(function(l){return l.follow&&l.follow<=td}).sort(function(a,b){return a.follow<b.follow?-1:1}).slice(0,7);
+  var fu=h('div',{},due.length?due.map(function(l){return h('div',{class:'fu',onclick:function(){openLead(l.id)}},[h('div',{},[h('b',{text:l.name}),h('small',{text:t(l.stage)+' · '+agentName(l.agent)})]),h('span',{class:'tag '+(l.follow<td?'bad':'warn'),text:l.follow<td?t('overdue'):t('today')})])}):[h('div',{class:'empty',text:t('noFollow')})]);
+  var src=SOURCES.map(function(s){return [t(s),L.filter(function(l){return l.source===s}).length]});
+  var agp=S.role==='owner'?(function(){var m={};L.forEach(function(l){var n=agentName(l.agent);m[n]=(m[n]||0)+1});return h('div',{class:'panel'},[h('h3',{text:t('agentsPerf')})].concat(bars(Object.keys(m).map(function(k){return [k,m[k]]}))))})():null;
+  v.appendChild(h('div',{class:'grid2'},[agp,
+    h('div',{class:'panel'},[h('h3',{text:t('funnel')})].concat(bars(STAGES.map(function(s){return [t(s),L.filter(function(l){return l.stage===s}).length]})))),
+    h('div',{class:'panel'},[h('h3',{text:t('followups')}),fu]),
+    h('div',{class:'panel'},[h('h3',{text:t('bySource')})].concat(bars(src)))
+  ]));
+}
+function vPipe(v){
+  v.appendChild(h('div',{class:'row'},[h('span',{class:'grow',style:'color:var(--muted);font-size:13px',text:t('hint')})]));
+  var board=h('div',{class:'board'});
+  STAGES.forEach(function(s){
+    var items=S.leads.filter(function(l){return l.stage===s});
+    var col=h('div',{class:'col'},[h('h4',{},[h('b',{text:t(s)}),h('span',{text:String(items.length)})])]);
+    col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('over')});
+    col.addEventListener('dragleave',function(){col.classList.remove('over')});
+    col.addEventListener('drop',function(e){e.preventDefault();col.classList.remove('over');var id=e.dataTransfer.getData('text/plain'),l=S.leads.find(function(x){return x.id===id});if(l&&l.stage!==s){var n=JSON.parse(JSON.stringify(l));n.stage=s;n.notes=(n.notes||[]).concat([{t:Date.now(),x:'Stage: '+T[s][0],by:agentName(n.agent)}]);save('leads',n)}});
+    items.forEach(function(l){
+      var c=h('div',{class:'card',draggable:'true',onclick:function(){openLead(l.id)}},[h('b',{text:l.name}),h('div',{class:'m',text:t(l.type)+' · '+t(l.area)}),h('div',{class:'f'},[h('b',{style:'font-size:13px',text:money(l.budget)}),h('span',{class:'m',text:agentName(l.agent)})])]);
+      c.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',l.id)});
+      col.appendChild(c)});
+    board.appendChild(col)});
+  v.appendChild(board);
+}
+function vLeads(v){
+  var agents=S.mode==='live'?Array.from(new Set(Object.keys(S.staff).concat(S.leads.map(function(l){return l.agent||'__none'})))):Array.from(new Set(AGENTS.concat(S.leads.map(function(l){return l.agent}).filter(Boolean))));
+  var q=h('input',{class:'search',type:'search',placeholder:t('search'),value:S.f.q});
+  function sel(key,opts,all){var s=h('select',{onchange:function(){S.f[key]=s.value;draw()}},[opt('',all)].concat(opts.map(function(o){return opt(o[0],o[1],S.f[key]===o[0])})));return s}
+  v.appendChild(h('div',{class:'row'},[q,h('button',{class:'btn alt',text:t('imp'),onclick:function(){openImport('leads')}}),sel('stage',STAGES.map(function(s){return [s,t(s)]}),t('allStages')),sel('source',SOURCES.map(function(s){return [s,t(s)]}),t('allSources')),S.role==='agent'?null:sel('agent',agents.map(function(a){return [a,a==='__none'?t('unassigned'):agentName(a)]}),t('allAgents'))]));
+  var holder=h('div',{class:'wrap'});v.appendChild(holder);
+  q.addEventListener('input',function(){S.f.q=q.value;draw()});
+  function draw(){
+    var term=S.f.q.trim().toLowerCase();
+    var rows=S.leads.filter(function(l){return (!S.f.stage||l.stage===S.f.stage)&&(!S.f.source||l.source===S.f.source)&&(!S.f.agent||(l.agent||'__none')===S.f.agent)&&(!term||(l.name||'').toLowerCase().indexOf(term)>-1||(l.phone||'').replace(/\s/g,'').indexOf(term.replace(/\s/g,''))>-1)}).sort(function(a,b){return (b.created||0)-(a.created||0)});
+    holder.textContent='';
+    if(!rows.length){holder.appendChild(h('div',{class:'empty',text:t('none')}));return}
+    var tb=h('tbody');rows.forEach(function(l){tb.appendChild(h('tr',{onclick:function(){openLead(l.id)}},[h('td',{},[h('b',{text:l.name})]),h('td',{text:l.phone||''}),h('td',{text:t(l.source)}),h('td',{text:t(l.type)+' · '+t(l.area)}),h('td',{text:money(l.budget)}),h('td',{},[stageTag(l.stage)]),h('td',{text:agentName(l.agent)}),h('td',{text:l.follow||''})]))});
+    holder.appendChild(h('table',{},[h('thead',{},[h('tr',{},['name','phone','source','type','budget','stage','agent','follow'].map(function(k){return h('th',{text:t(k==='type'?'type':k)})}))]),tb]));
+  }
+  draw();
+}
+function vUnits(v){
+  var cust=S.role==='customer';
+  var q=h('input',{class:'search',type:'search',placeholder:t('search'),value:S.uf.q});
+  var ts=h('select',{onchange:function(){S.uf.type=ts.value;draw()}},[opt('',t('any'))].concat(TYPES.map(function(x){return opt(x,t(x),S.uf.type===x)})));
+  var ss=h('select',{onchange:function(){S.uf.status=ss.value;draw()}},[opt('',t('status'))].concat(UST.map(function(x){return opt(x,ust(x),S.uf.status===x)})));
+  v.appendChild(h('div',{class:'row'},[q,ts,cust?null:ss,cust?null:h('button',{class:'btn alt',text:t('imp'),onclick:function(){openImport('units')}}),cust?null:h('button',{class:'btn',text:t('addUnit'),onclick:function(){openUnit()}})]));
+  var holder=h('div',{class:'wrap'});v.appendChild(holder);
+  q.addEventListener('input',function(){S.uf.q=q.value;draw()});
+  function draw(){
+    var term=S.uf.q.trim().toLowerCase();
+    var rows=S.units.filter(function(u){return (!cust||u.status==='available')&&(!S.uf.type||u.type===S.uf.type)&&(!S.uf.status||u.status===S.uf.status)&&(!term||((u.code||'')+' '+(u.project||'')).toLowerCase().indexOf(term)>-1)});
+    holder.textContent='';
+    if(!rows.length){holder.appendChild(h('div',{class:'empty',text:t('none')}));return}
+    var tb=h('tbody');rows.forEach(function(u){tb.appendChild(h('tr',{onclick:cust?null:function(){openUnit(u.id)},style:cust?'cursor:default':false},[h('td',{},[h('b',{text:u.code})]),h('td',{text:u.project||''}),h('td',{text:t(u.type)}),h('td',{text:t(u.area)}),h('td',{text:String(u.beds||'-')}),h('td',{text:String(u.size||'')}),h('td',{text:money(u.price)}),h('td',{},[h('span',{class:'tag '+(u.status==='available'?'ok':u.status==='sold'?'bad':'warn'),text:ust(u.status)})])]))});
+    holder.appendChild(h('table',{},[h('thead',{},[h('tr',{},['code','project','type','area','beds','size','price','status'].map(function(k){return h('th',{text:t(k)})}))]),tb]));
+  }
+  draw();
+}
+function vTeam(v){
+  v.appendChild(h('p',{style:'color:var(--muted);font-size:13px;margin-bottom:12px',text:t('invite')}));
+  var ids=Object.keys(S.staff);
+  if(!ids.length){v.appendChild(h('div',{class:'empty',text:t('noStaff')}));return}
+  var tb=h('tbody');
+  ids.forEach(function(id){
+    var ls=S.leads.filter(function(l){return l.agent===id});
+    var nm=h('input',{value:(S.staff[id]&&S.staff[id].name)||'',placeholder:S.names[id]||t('agentN')});
+    nm.addEventListener('change',function(){var d=JSON.parse(JSON.stringify(S.staff[id]||{}));d.name=nm.value.trim();S.db.doc('staff/'+id).set(d).then(function(){toast(t('saved'))},function(){toast(t('noPerm'))})});
+    tb.appendChild(h('tr',{style:'cursor:default'},[h('td',{},[h('b',{text:S.names[id]||'—'})]),h('td',{},[nm]),h('td',{text:String(ls.length)}),h('td',{text:String(ls.filter(function(l){return l.stage==='closed'}).length)}),h('td',{text:money(ls.filter(isOpen).reduce(function(a,l){return a+(Number(l.budget)||0)},0))}),h('td',{text:String(id).slice(0,6)})]));
+  });
+  v.appendChild(h('div',{class:'wrap'},[h('table',{},[h('thead',{},[h('tr',{},[t('staffAcct'),t('staffName'),t('leads'),t('closed'),t('value'),'ID'].map(function(x){return h('th',{text:x})}))]),tb])]));
+}
+function vMine(v){
+  var p=S.portal;
+  v.appendChild(h('div',{class:'panel',style:'margin-bottom:14px'},[h('h3',{text:t('myCode')}),
+    h('div',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap'},[h('code',{style:'background:var(--pale);padding:6px 12px;border-radius:8px;font-weight:700;word-break:break-all',text:S.me||'—'}),
+      h('button',{class:'btn alt sm',text:t('copyCode'),onclick:function(){try{navigator.clipboard.writeText(S.me).then(function(){toast(t('copied'))},function(){})}catch(e){}}})]),
+    h('p',{style:'color:var(--muted);font-size:13px;margin-top:8px',text:t('myCodeHint')})]));
+  if(!p){v.appendChild(h('div',{class:'panel'},[h('div',{class:'empty',text:t('noFile')})]));return}
+  v.appendChild(h('div',{class:'panel'},[h('h3',{text:t('myFile')}),
+    h('div',{class:'row'},[stageTag(p.stage),h('b',{text:p.name||''})]),
+    h('p',{style:'color:var(--muted);margin:4px 0',text:t(p.type)+' · '+t(p.area)+' · '+money(p.budget)}),
+    h('p',{text:t('agent')+': '+(p.agentName||'—')}),
+    p.follow?h('p',{text:t('follow')+': '+p.follow}):null,
+    p.msg?h('div',{class:'note',style:'margin-top:10px',text:p.msg}):null]));
+}
+function ust(x){return x==='reserved'?t('unitReserved'):t(x)}
+
+/* ---------- dialogs ---------- */
+function showDlg(title,body){$('dlgT').textContent=title;var b=$('dlgB');b.textContent='';b.appendChild(body);if(!$('dlg').open)$('dlg').showModal()}
+function closeDlg(){if($('dlg').open)$('dlg').close()}
+function fld(label,input,full){return h('div',{class:full?'full':''},[h('label',{text:label}),input])}
+function selOf(vals,labelFn,cur){return h('select',{},vals.map(function(x){return opt(x,labelFn(x),cur===x)}))}
+function matchUnits(l){
+  var bud=Number(l.budget)||0;
+  return S.units.filter(function(u){return u.status==='available'&&(!l.type||u.type===l.type)&&(!l.area||u.area===l.area)&&(!bud||u.price<=bud*1.15)}).sort(function(a,b){return Math.abs(a.price-bud)-Math.abs(b.price-bud)}).slice(0,3);
+}
+function defAgent(){return S.mode==='live'?(S.role==='agent'?S.me:''):AGENTS[0]}
+function agentVals(cur){if(S.mode==='live'){if(S.role==='agent')return [S.me];var v=[''].concat(Object.keys(S.staff));if(cur&&v.indexOf(cur)<0)v.push(cur);return v}return Array.from(new Set(AGENTS.concat(cur?[cur]:[])))}
+function openLead(id){
+  var src=id?S.leads.find(function(x){return x.id===id}):null;
+  var l=src?JSON.parse(JSON.stringify(src)):{id:uid('l'),name:'',phone:'',source:'fb',type:'apt',area:'nc',budget:'',beds:'',stage:'new',agent:defAgent(),follow:plusDays(1),customerId:'',shared:'',created:Date.now(),notes:[]};
+  var ag=agentVals(l.agent);
+  var i={name:h('input',{value:l.name}),phone:h('input',{value:l.phone,inputmode:'tel'}),source:selOf(SOURCES,t,l.source),type:selOf(TYPES,t,l.type),area:selOf(AREAS,t,l.area),budget:h('input',{type:'number',step:'0.1',min:'0',value:l.budget}),beds:h('input',{type:'number',min:'0',value:l.beds}),stage:selOf(STAGES,t,l.stage),agent:selOf(ag,agentName,l.agent),follow:h('input',{type:'date',value:l.follow||''}),cust:h('input',{value:l.customerId||'',placeholder:'—'}),shared:h('textarea',{rows:'2'})};
+  i.shared.value=l.shared||'';if(S.role==='agent')i.agent.disabled=true;
+  var wrap=h('div');
+  wrap.appendChild(h('div',{class:'fg'},[fld(t('name'),i.name,true),fld(t('phone'),i.phone),fld(t('source'),i.source),fld(t('type'),i.type),fld(t('area'),i.area),fld(t('budget'),i.budget),fld(t('beds'),i.beds),fld(t('stage'),i.stage),fld(t('agent'),i.agent),fld(t('follow'),i.follow)].concat(S.mode==='live'?[fld(t('custId'),i.cust,true),fld(t('shared'),i.shared,true)]:[])));
+  var mBox=h('div',{class:'notes'});
+  function drawMatch(){mBox.textContent='';mBox.appendChild(h('b',{text:t('matches')}));
+    var cur={type:i.type.value,area:i.area.value,budget:i.budget.value};var m=matchUnits(cur);
+    if(!m.length)mBox.appendChild(h('div',{class:'match',text:t('noMatch')}));
+    m.forEach(function(u){mBox.appendChild(h('div',{class:'match'},[h('span',{text:u.code+' · '+(u.project||'')}),h('b',{text:money(u.price)})]))})}
+  ['type','area','budget'].forEach(function(k){i[k].addEventListener('change',drawMatch)});
+  wrap.appendChild(mBox);drawMatch();
+  var nBox=h('div',{class:'notes'});
+  var nIn=h('textarea',{rows:'2',placeholder:t('notePh')});
+  function drawNotes(){nBox.textContent='';nBox.appendChild(h('b',{text:t('notes')}));
+    (l.notes||[]).slice().reverse().forEach(function(n){nBox.appendChild(h('div',{class:'note'},[h('small',{text:new Date(n.t).toLocaleString(LANG==='ar'?'ar-EG':'en-GB')+(n.by?' · '+n.by:'')}),h('span',{text:n.x})]))});
+    nBox.appendChild(nIn);nBox.appendChild(h('div',{class:'acts'},[h('button',{class:'btn alt sm',type:'button',text:t('addNote'),onclick:function(){var x=nIn.value.trim();if(!x)return;l.notes=(l.notes||[]).concat([{t:Date.now(),x:x,by:agentName(i.agent.value)}]);nIn.value='';drawNotes()}})]))}
+  drawNotes();wrap.appendChild(nBox);
+  var del=null;
+  var acts=h('div',{class:'acts'},[
+    h('button',{class:'btn',text:t('save'),onclick:function(){
+      if(!i.name.value.trim()){toast(t('nameReq'));return}
+      var x=nIn.value.trim();if(x)l.notes=(l.notes||[]).concat([{t:Date.now(),x:x,by:agentName(i.agent.value)}]);
+      if(src&&src.stage!==i.stage.value)l.notes=(l.notes||[]).concat([{t:Date.now(),x:'Stage: '+T[i.stage.value][0],by:agentName(i.agent.value)}]);
+      l.name=i.name.value.trim();l.phone=i.phone.value.trim();l.source=i.source.value;l.type=i.type.value;l.area=i.area.value;l.budget=Number(i.budget.value)||0;l.beds=Number(i.beds.value)||0;l.stage=i.stage.value;l.agent=i.agent.value;l.follow=i.follow.value;l.customerId=i.cust.value.trim();l.shared=i.shared.value.trim();
+      save('leads',l,src?src.agent:undefined);closeDlg()}}),
+    h('a',{class:'btn alt',href:'tel:'+String(i.phone.value).replace(/\s/g,''),text:t('call'),style:'text-decoration:none'}),
+    h('a',{class:'btn alt',href:'https://wa.me/'+waNum(i.phone.value),target:'_blank',rel:'noopener',text:t('whats'),style:'text-decoration:none'}),
+    h('span',{class:'sp'})]);
+  if(src){del=h('button',{class:'btn alt',text:t('del'),onclick:function(){if(del.dataset.s){remove('leads',l.id);closeDlg()}else{del.dataset.s='1';del.textContent=t('confirmDel');del.className='btn danger'}}});acts.appendChild(del)}
+  wrap.appendChild(acts);
+  showDlg(src?t('editLead')+': '+l.name:t('newLead'),wrap);
+}
+function openUnit(id){
+  var src=id?S.units.find(function(x){return x.id===id}):null;
+  var u=src?JSON.parse(JSON.stringify(src)):{id:uid('u'),code:'',project:'',type:'apt',area:'nc',price:'',beds:'',size:'',status:'available'};
+  var i={code:h('input',{value:u.code}),project:h('input',{value:u.project}),type:selOf(TYPES,t,u.type),area:selOf(AREAS,t,u.area),price:h('input',{type:'number',step:'0.05',min:'0',value:u.price}),beds:h('input',{type:'number',min:'0',value:u.beds}),size:h('input',{type:'number',min:'0',value:u.size}),status:selOf(UST,ust,u.status)};
+  var wrap=h('div');
+  wrap.appendChild(h('div',{class:'fg'},[fld(t('code'),i.code),fld(t('project'),i.project),fld(t('type'),i.type),fld(t('area'),i.area),fld(t('price'),i.price),fld(t('beds'),i.beds),fld(t('size'),i.size),fld(t('status'),i.status)]));
+  var del=null;
+  var acts=h('div',{class:'acts'},[h('button',{class:'btn',text:t('save'),onclick:function(){
+    if(!i.code.value.trim()){toast(t('nameReq'));return}
+    u.code=i.code.value.trim();u.project=i.project.value.trim();u.type=i.type.value;u.area=i.area.value;u.price=Number(i.price.value)||0;u.beds=Number(i.beds.value)||0;u.size=Number(i.size.value)||0;u.status=i.status.value;
+    save('units',u);closeDlg()}}),h('span',{class:'sp'})]);
+  if(src){del=h('button',{class:'btn alt',text:t('del'),onclick:function(){if(del.dataset.s){remove('units',u.id);closeDlg()}else{del.dataset.s='1';del.textContent=t('confirmDel');del.className='btn danger'}}});acts.appendChild(del)}
+  wrap.appendChild(acts);
+  showDlg(src?t('editUnit')+': '+u.code:t('newUnit'),wrap);
+}
+
+/* ---------- import ---------- */
+var XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+function loadXlsx(){return new Promise(function(res,rej){if(window.XLSX)return res(window.XLSX);var sc=document.createElement('script');sc.src=XLSX_URL;sc.onload=function(){window.XLSX?res(window.XLSX):rej()};sc.onerror=rej;document.head.appendChild(sc)})}
+function parseText(txt){
+  txt=txt.replace(/^\uFEFF/,'');var first=txt.split(/\r?\n/)[0]||'';
+  var d=first.indexOf('\t')>-1?'\t':(first.split(';').length>first.split(',').length?';':',');
+  var rows=[],row=[],cur='',q=false;
+  for(var i=0;i<txt.length;i++){var c=txt[i];
+    if(q){if(c==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;
+    else if(c===d){row.push(cur);cur=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(cur);cur='';rows.push(row);row=[]}
+    else cur+=c}
+  if(cur!==''||row.length){row.push(cur);rows.push(row)}
+  return rows.filter(function(r){return r.some(function(x){return String(x).trim()!==''})});
+}
+var FIELDS={
+ leads:[['name',['name','full name','client','customer','الاسم','اسم العميل','العميل']],['phone',['phone','mobile','tel','whatsapp','number','الهاتف','موبايل','رقم','التليفون','الموبيل']],['source',['source','channel','المصدر']],['type',['type','property type','interest','النوع','نوع العقار']],['area',['area','location','zone','المنطقة','الموقع']],['budget',['budget','price','الميزانية','السعر']],['beds',['beds','bedrooms','rooms','الغرف','غرف']],['stage',['stage','status','المرحلة','الحالة']],['agent',['agent','owner','assigned','المسؤول','المندوب']],['follow',['follow','follow-up','next follow-up','date','المتابعة','تاريخ المتابعة']]],
+ units:[['code',['code','unit','unit code','الكود','كود الوحدة']],['project',['project','compound','المشروع','الكمبوند']],['type',['type','النوع']],['area',['area','location','المنطقة']],['price',['price','الأسعار','السعر']],['beds',['beds','bedrooms','rooms','الغرف']],['size',['size','sqm','m2','المساحة']],['status',['status','الحالة']]]
+};
+function norm(x){return String(x==null?'':x).trim().toLowerCase()}
+function guess(kind,head){var h0=norm(head);var f=FIELDS[kind].find(function(f){return f[1].indexOf(h0)>-1});return f?f[0]:''}
+function pickKey(keys,val,def){var v=norm(val);if(!v)return def;for(var i=0;i<keys.length;i++){var k=keys[i];if(norm(k)===v||norm(T[k][0])===v||norm(T[k][1])===v||norm((S.labels.en||{})[k])===v||norm((S.labels.ar||{})[k])===v)return k}
+  for(var j=0;j<keys.length;j++){var kk=keys[j];if(v.indexOf(norm(T[kk][0]))>-1||v.indexOf(norm(T[kk][1]))>-1)return kk}return def}
+function num(x){var n=parseFloat(String(x).replace(/,/g,'').replace(/[^\d.\-]/g,''));return isNaN(n)?0:n}
+function cleanDate(x){var v=String(x||'').trim();if(/^\d{4}-\d{2}-\d{2}/.test(v))return v.slice(0,10);var m=v.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);if(m)return m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);if(/^\d{5}$/.test(v)){var d=new Date(Math.round((Number(v)-25569)*864e5));return iso(new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()))}return ''}
+function rowToLead(r,map){var g=function(f){var i=map.indexOf(f);return i<0?'':r[i]};
+  return {id:uid('l'),name:String(g('name')).trim(),phone:String(g('phone')).trim(),source:pickKey(SOURCES,g('source'),'web'),type:pickKey(TYPES,g('type'),'apt'),area:pickKey(AREAS,g('area'),'nc'),budget:num(g('budget')),beds:num(g('beds')),stage:pickKey(STAGES,g('stage'),'new'),agent:String(g('agent')).trim()||AGENTS[0],follow:cleanDate(g('follow')),created:Date.now(),notes:[{t:Date.now(),x:'Imported',by:''}]}}
+function rowToUnit(r,map){var g=function(f){var i=map.indexOf(f);return i<0?'':r[i]};
+  var st=norm(g('status'));var status=/sold|مباع/.test(st)?'sold':/reserv|محجوز/.test(st)?'reserved':'available';
+  return {id:uid('u'),code:String(g('code')).trim(),project:String(g('project')).trim(),type:pickKey(TYPES,g('type'),'apt'),area:pickKey(AREAS,g('area'),'nc'),price:num(g('price')),beds:num(g('beds')),size:num(g('size')),status:status}}
+function openImport(kind){
+  var rows=[],map=[];
+  var wrap=h('div',{},[h('p',{style:'color:var(--muted);font-size:13px;margin-bottom:10px',text:t('impHint')})]);
+  var file=h('input',{type:'file',accept:'.xlsx,.xls,.csv,.txt,text/csv'});
+  var ta=h('textarea',{rows:'4',placeholder:t('impPaste')});
+  var tpl=h('button',{class:'btn alt sm',type:'button',text:t('copyTpl'),onclick:function(){var hd=FIELDS[kind].map(function(f){return T[f[0]]?t(f[0]):f[0]}).join('\t');try{navigator.clipboard.writeText(hd).then(function(){toast(t('copied'))},function(){ta.value=hd})}catch(e){ta.value=hd}}});
+  var out=h('div',{style:'margin-top:12px'});
+  wrap.appendChild(h('div',{class:'row'},[file,tpl]));wrap.appendChild(ta);wrap.appendChild(out);
+  function show(){
+    out.textContent='';
+    if(rows.length<2){if(rows.length||ta.value||file.value)out.appendChild(h('div',{class:'empty',text:t('impNone')}));return}
+    out.appendChild(h('b',{text:t('impMap')+' · '+(rows.length-1)+' '+t('impRows')}));
+    var opts=[['',t('skip')]].concat(FIELDS[kind].map(function(f){return [f[0],t(f[0])]}));
+    rows[0].forEach(function(hd,i){
+      var sel=h('select',{onchange:function(){map[i]=sel.value}},opts.map(function(o){return opt(o[0],o[1],map[i]===o[0])}));
+      out.appendChild(h('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;align-items:center'},[h('span',{style:'font-weight:600',text:String(hd)+'  →  '+String(rows[1][i]||'')}),sel]))});
+    out.appendChild(h('div',{class:'acts'},[h('button',{class:'btn',text:t('impGo'),onclick:go})]));
+  }
+  function setRows(r){rows=r;map=r.length?r[0].map(function(x){return guess(kind,x)}):[];show()}
+  ta.addEventListener('input',function(){setRows(parseText(ta.value))});
+  file.addEventListener('change',function(){
+    var f=file.files[0];if(!f)return;
+    if(/\.(xlsx|xls)$/i.test(f.name)){
+      loadXlsx().then(function(X){var rd=new FileReader();rd.onload=function(){try{var wb=X.read(new Uint8Array(rd.result),{type:'array',cellDates:false});var ws=wb.Sheets[wb.SheetNames[0]];var a=X.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});setRows(a.filter(function(r){return r.some(function(x){return String(x).trim()!==''})}))}catch(e){toast(t('impNoLib'))}};rd.readAsArrayBuffer(f)},function(){toast(t('impNoLib'))});
+    }else{var rd=new FileReader();rd.onload=function(){setRows(parseText(String(rd.result)))};rd.readAsText(f)}
+  });
+  function go(){
+    var body=rows.slice(1),made=[],skipped=0;
+    var seen={};(kind==='leads'?S.leads:S.units).forEach(function(x){seen[kind==='leads'?waNum(x.phone):norm(x.code)]=1});
+    body.forEach(function(r){var o=kind==='leads'?rowToLead(r,map):rowToUnit(r,map);var key=kind==='leads'?waNum(o.phone):norm(o.code);
+      if(!(kind==='leads'?o.name:o.code)){return}
+      if(key&&seen[key]){skipped++;return}if(key)seen[key]=1;made.push(o)});
+    if(S.mode==='live'&&S.ro){toast(t('noPerm'));return}
+    if(S.mode==='live'&&kind==='leads')made.forEach(function(o){o.agent=S.role==='agent'?S.me:(Object.keys(S.staff).filter(function(id){return norm(agentName(id))===norm(o.agent)})[0]||'')});
+    var col=kind;
+    if(S.mode==='live'){
+      var i=0;(function next(){if(i>=made.length){toast(t('impDone')+' '+made.length+(skipped?' · '+skipped+' '+t('impDup'):''));closeDlg();return}
+        (kind==='leads'?leadRef(made[i]):S.db.collection(col).doc(made[i].id)).set(made[i]).then(function(){i++;next()},function(){toast(t('noPerm'))})})();
+    }else{made.forEach(function(o){upsertLocal(col,o)});persistLocal();toast(t('impDone')+' '+made.length+(skipped?' · '+skipped+' '+t('impDup'):''));closeDlg()}
+  }
+  showDlg(kind==='leads'?t('impLeads'):t('impUnits'),wrap);
+}
+
+/* ---------- label editor ---------- */
+var LGROUPS=[['gBrand',['brand','sub']],['gNav',['dash','pipe','leads','units','addLead','addUnit','save','cancel','del','call','whats','addNote']],['gStage',STAGES],['gSrc',SOURCES],['gType',TYPES.concat(AREAS)]];
+function persistLabels(L){
+  S.labels=L;persistLocal();
+  if(S.mode==='live'&&S.db&&S.db.doc){if(S.ro){toast(t('noPerm'));return}S.db.doc('settings/labels').set(L).then(function(){toast(t('saved'))},function(){toast(t('noPerm'))})}
+  render();
+}
+function openLabels(){
+  var wrap=h('div',{},[h('p',{style:'color:var(--muted);font-size:13px;margin-bottom:12px',text:t('cfgHint')})]);
+  var ins={};
+  LGROUPS.forEach(function(g){
+    wrap.appendChild(h('h3',{style:'font-size:14px;color:var(--navy);margin:14px 0 6px',text:t(g[0])}));
+    g[1].forEach(function(k){
+      var e=h('input',{value:S.labels.en[k]||'',placeholder:T[k][0]}),a=h('input',{value:S.labels.ar[k]||'',placeholder:T[k][1],dir:'rtl'});
+      ins[k]=[e,a];
+      wrap.appendChild(h('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px'},[e,a]));
+    })});
+  wrap.appendChild(h('h3',{style:'font-size:14px;color:var(--navy);margin:18px 0 6px',text:t('gData')}));
+  var bk=h('textarea',{rows:'3',placeholder:t('bkPh')});
+  wrap.appendChild(h('div',{class:'acts',style:'margin-top:0'},[h('button',{class:'btn alt sm',type:'button',text:t('bkCopy'),onclick:function(){var j=JSON.stringify({leads:S.leads,units:S.units,labels:S.labels});try{navigator.clipboard.writeText(j).then(function(){toast(t('copied'))},function(){bk.value=j})}catch(e){bk.value=j}}}),h('button',{class:'btn alt sm',type:'button',text:t('bkRestore'),onclick:function(){
+    try{var d=JSON.parse(bk.value);if(!d||!Array.isArray(d.leads)||!Array.isArray(d.units))throw 0;
+      if(S.mode==='live'){toast(t('noPerm'));return}
+      S.leads=d.leads;S.units=d.units;S.labels=d.labels||{en:{},ar:{}};persistLocal();closeDlg();toast(t('saved'))}catch(e){toast(t('bkBad'))}}})]));
+  wrap.appendChild(bk);
+  function collect(){var L={en:{},ar:{}};Object.keys(ins).forEach(function(k){var e=ins[k][0].value.trim(),a=ins[k][1].value.trim();if(e)L.en[k]=e;if(a)L.ar[k]=a});return L}
+  wrap.appendChild(h('div',{class:'acts'},[
+    h('button',{class:'btn',text:t('save'),onclick:function(){persistLabels(collect());closeDlg()}}),
+    h('span',{class:'sp'}),
+    h('button',{class:'btn alt',text:t('reset'),onclick:function(){persistLabels({en:{},ar:{}});closeDlg()}})]));
+  showDlg(t('cfgT'),wrap);
+}
+
+/* ---------- boot ---------- */
+$('dlgX').addEventListener('click',closeDlg);$('dlg').addEventListener('close',render);
+$('addLead').addEventListener('click',function(){openLead()});$('cfg').addEventListener('click',openLabels);
+$('lang').addEventListener('click',function(){LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('mg-crm-lang',LANG)}catch(e){}render()});
+render();
+(function boot(){
+  var timer=setTimeout(function(){if(S.mode==='loading'||!(S.loaded.l&&S.loaded.u)){if(S.mode==='live'||S.mode==='loading'){S.mode=S.leads.length||S.units.length?'stale':S.mode;render()}}},10000);
+  function demo(){clearTimeout(timer);if(window.__STANDALONE){S.mode='local';loadLocal();render();return}var s=sample();S.leads=s.L;S.units=s.U;S.mode='demo';render()}
+  if(!(window.claude&&claude.use)){demo();return}
+  Promise.all([claude.use('db'),claude.use('user')]).then(function(r){
+    var db=r[0],user=r[1];
+    if(!db){demo();return}
+    S.db=db;S.mode='live';
+    function safe(f){try{return Promise.resolve(f())}catch(e){return Promise.resolve(null)}}
+    function resolveNames(ids){ids=ids.filter(Boolean);if(!user||!user.profiles||!ids.length)return;Promise.resolve(user.profiles(ids)).then(function(ps){ids.forEach(function(id){var p=ps&&ps[id];if(p&&p.name)S.names[id]=p.name});if(!$('dlg').open)render()},function(){})}
+    function checkLoaded(){if(S.loaded.l&&S.loaded.u){clearTimeout(timer);if(S.mode==='stale')S.mode='live'}}
+    function rebuild(){S.leads=S.role==='owner'?S.pool.concat(Object.keys(S.al).reduce(function(a,k){return a.concat(S.al[k])},[])):(S.al[S.me]||[])}
+    function refresh(){rebuild();S.loaded.l=true;checkLoaded();if(!$('dlg').open)render()}
+    function subAgent(id){if(S.unsubs[id])return;S.unsubs[id]=db.collection('agentleads/'+id+'/leads').onSnapshot(function(sn){S.al[id]=sn.docs.map(function(d){return d.data()});refresh()},function(){S.al[id]=S.al[id]||[];refresh()})}
+    Promise.all([safe(function(){return user&&user.id?user.id():''}),safe(function(){return user&&user.isOwner?user.isOwner():false}),safe(function(){return user&&user.canEdit?user.canEdit():false}),safe(function(){return user&&user.can?user.can('data.write'):null})]).then(function(x){
+      S.me=x[0]||'';S.role=(x[1]||x[2])?'owner':(x[3]===false?'customer':'agent');S.ro=S.role==='customer';
+      S.view=S.role==='customer'?'mine':'dash';
+      db.collection('units').onSnapshot(function(sn){S.units=sn.docs.map(function(d){return d.data()});S.loaded.u=true;checkLoaded();if(!$('dlg').open)render()},function(){S.loaded.u=true;render()});
+      if(db.doc)db.doc('settings/labels').onSnapshot(function(sn){var d=sn.exists?sn.data():null;S.labels={en:(d&&d.en)||{},ar:(d&&d.ar)||{}};if(!$('dlg').open)render()},function(){});
+      resolveNames([S.me]);
+      if(S.role==='owner'){
+        db.collection('leads').onSnapshot(function(sn){S.pool=sn.docs.map(function(d){return d.data()});refresh()},function(){refresh()});
+        db.collection('staff').onSnapshot(function(sn){var m={};sn.docs.forEach(function(d){m[d.id]=d.data()});S.staff=m;Object.keys(m).forEach(subAgent);Object.keys(S.unsubs).forEach(function(id){if(!m[id]){try{S.unsubs[id]()}catch(e){}delete S.unsubs[id];delete S.al[id]}});resolveNames(Object.keys(m));refresh()},function(){});
+      }else if(S.role==='agent'){
+        if(S.me)db.doc('staff/'+S.me).get().then(function(sn){if(!sn.exists)db.doc('staff/'+S.me).set({joined:Date.now()}).catch(function(){})},function(){});
+        subAgent(S.me);
+      }else{
+        S.loaded.l=true;
+        if(S.me&&db.doc)db.doc('portal/'+S.me).onSnapshot(function(sn){S.portal=sn.exists?sn.data():null;if(!$('dlg').open)render()},function(){});
+      }
+      render();
+    });
+  },function(){demo()});
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
